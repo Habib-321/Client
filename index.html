@@ -1,0 +1,330 @@
+﻿<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Management System (CMS)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">CM</div>
+        <div>
+          <div class="brand-title">Client CMS</div>
+          <div class="brand-sub">Management System</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-target="overview">
+          <span class="nav-icon">⌂</span><span>ওভারভিউ</span>
+        </button>
+        <button class="nav-item" data-target="clients">
+          <span class="nav-icon">◉</span><span>ক্লায়েন্ট ডাটাবেস</span>
+        </button>
+        <button class="nav-item" data-target="projects">
+          <span class="nav-icon">▣</span><span>প্রজেক্ট ট্র্যাকার</span>
+        </button>
+        <button class="nav-item" data-target="payments">
+          <span class="nav-icon">৳</span><span>পেমেন্ট ও ইনভয়েস</span>
+        </button>
+        <button class="nav-item" data-target="onboarding">
+          <span class="nav-icon">☑</span><span>অনবোর্ডিং SOP</span>
+        </button>
+        <button class="nav-item" data-target="logs">
+          <span class="nav-icon">✎</span><span>কমিউনিকেশন লগ</span>
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="last-updated">Last Updated: <strong>December 2026</strong></div>
+        <button class="btn btn-ghost btn-small" id="resetDataBtn" title="Reset to sample data">↺ Reset sample data</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Business / Agency / Freelance Operations</p>
+          <h1 id="pageTitle">ওভারভিউ (System Overview)</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="date-pill" id="todayPill"></span>
+        </div>
+      </header>
+
+      <!-- OVERVIEW -->
+      <section class="page active" id="page-overview">
+        <div class="hero-card">
+          <div class="hero-text">
+            <p class="hero-label">Client Management System</p>
+            <h2>সব ক্লায়েন্ট, এক জায়গায়।</h2>
+            <p class="hero-desc">এই সিস্টেমটির মূল লক্ষ্য হলো ক্লায়েন্টদের সকল তথ্য, প্রজেক্টের অগ্রগতি, পেমেন্ট স্ট্যাটাস এবং ফলো-আপ এক জায়গায় গুছিয়ে রাখা—যাতে কোনো কাজ মিস না হয় এবং ক্লায়েন্টের সাথে সম্পর্ক আরও মজবুত হয়।</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-value" id="statClients">0</div>
+              <div class="stat-label">মোট ক্লায়েন্ট</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value" id="statActive">0</div>
+              <div class="stat-label">অ্যাক্টিভ</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value" id="statDue">৳0</div>
+              <div class="stat-label">মোট বকেয়া</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value" id="statProjects">0</div>
+              <div class="stat-label">প্রজেক্ট</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>স্ট্যাটাস গাইড</h3>
+            </div>
+            <ul class="legend">
+              <li><span class="badge badge-green">🟢 Active</span><span>বর্তমানে কাজ চলছে।</span></li>
+              <li><span class="badge badge-yellow">🟡 On Hold</span><span>ক্লায়েন্টের ফিডব্যাক বা পেমেন্টের জন্য কাজ সাময়িক বন্ধ আছে।</span></li>
+              <li><span class="badge badge-blue">🔵 Completed</span><span>প্রজেক্ট সফলভাবে শেষ হয়েছে।</span></li>
+              <li><span class="badge badge-gray">⚪ Lead</span><span>কথাবার্তা চলছে, এখনো কনফার্ম হয়নি।</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>💡 প্রো-টিপস (Best Practices)</h3>
+            </div>
+            <ul class="tips">
+              <li><strong>সাপ্তাহিক আপডেট:</strong> প্রতি সপ্তাহে অন্তত একবার (যেমন: প্রতি বৃহস্পতিবার) ক্লায়েন্টকে কাজের অগ্রগতি নিয়ে একটি শর্ট আপডেট মেসেজ দিন।</li>
+              <li><strong>লিখিত কনফার্মেশন:</strong> প্রজেক্টের বাইরে ক্লায়েন্ট নতুন কোনো ফিচার বা কাজ যোগ করতে চাইলে, তা অবশ্যই ইমেইল বা মেসেজে লিখিতভাবে কনফার্ম করুন এবং অতিরিক্ত চার্জ জানিয়ে দিন।</li>
+              <li><strong>ফিডব্যাক ও রিভিউ:</strong> প্রজেক্ট শেষে ক্লায়েন্টের কাছ থেকে একটি টেস্টিমোনিয়াল বা রিভিউ চেয়ে নিন, যা ভবিষ্যতে নতুন ক্লায়েন্ট পেতে সাহায্য করবে।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>সাম্প্রতিক অ্যাক্টিভ প্রজেক্ট</h3>
+            <button class="link-btn" data-goto="projects">সব দেখুন →</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table" id="overviewProjectsTable">
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Client</th>
+                  <th>Deadline</th>
+                  <th>Stage</th>
+                  <th>Progress</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- LOGS -->
+      <section class="page" id="page-logs">
+        <div class="page-header">
+          <div>
+            <h2>কমিউনিকেশন ও ফলো-আপ লগ</h2>
+            <p class="muted">ক্লায়েন্টের সাথে গুরুত্বপূর্ণ মিটিং বা ফোনের নোট সংরক্ষণ করুন।</p>
+          </div>
+          <button class="btn btn-primary" id="addLogBtn">+ নতুন লগ</button>
+        </div>
+
+        <div class="log-list" id="logList"></div>
+        <div class="empty card" id="logsEmpty">এখনো কোনো লগ নেই।</div>
+      </section>
+
+      <footer class="footer">
+        <span>Client Management System (CMS) — Business / Agency / Freelance Operations</span>
+        <span class="muted">ডাটা আপনার ব্রাউজারে লোকালি সেভ থাকে (localStorage)।</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- MODAL: CLIENT -->
+  <div class="modal-overlay" id="clientModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="clientModalTitle">নতুন ক্লায়েন্ট যোগ করুন</h3>
+        <button class="icon-btn close-modal" data-close="clientModal">✕</button>
+      </div>
+      <form id="clientForm" class="form">
+        <input type="hidden" id="clientEditId" />
+        <div class="form-grid">
+          <label class="field">
+            <span>Client ID <span class="req">*</span></span>
+            <input type="text" id="clientId" class="input" placeholder="CL-004" required />
+          </label>
+          <label class="field">
+            <span>Client / Company Name <span class="req">*</span></span>
+            <input type="text" id="clientName" class="input" placeholder="কোম্পানির নাম" required />
+          </label>
+          <label class="field">
+            <span>Contact Person</span>
+            <input type="text" id="clientPerson" class="input" placeholder="যোগাযোগকারীর নাম" />
+          </label>
+          <label class="field">
+            <span>Phone / WhatsApp</span>
+            <input type="text" id="clientPhone" class="input" placeholder="+880 1XXX-XXXXXX" />
+          </label>
+          <label class="field">
+            <span>Email Address</span>
+            <input type="email" id="clientEmail" class="input" placeholder="name@example.com" />
+          </label>
+          <label class="field">
+            <span>Service Type</span>
+            <input type="text" id="clientService" class="input" placeholder="Web Development" />
+          </label>
+          <label class="field field-full">
+            <span>Status</span>
+            <select id="clientStatus" class="input">
+              <option value="Lead">⚪ Lead</option>
+              <option value="Active">🟢 Active</option>
+              <option value="On Hold">🟡 On Hold</option>
+              <option value="Completed">🔵 Completed</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" data-close="clientModal">বাতিল</button>
+          <button type="submit" class="btn btn-primary">সেভ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PROJECT -->
+  <div class="modal-overlay" id="projectModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="projectModalTitle">নতুন প্রজেক্ট যোগ করুন</h3>
+        <button class="icon-btn close-modal" data-close="projectModal">✕</button>
+      </div>
+      <form id="projectForm" class="form">
+        <input type="hidden" id="projectEditIndex" />
+        <div class="form-grid">
+          <label class="field">
+            <span>Project Name <span class="req">*</span></span>
+            <input type="text" id="projectName" class="input" required />
+          </label>
+          <label class="field">
+            <span>Client <span class="req">*</span></span>
+            <select id="projectClient" class="input" required></select>
+          </label>
+          <label class="field">
+            <span>Start Date</span>
+            <input type="date" id="projectStart" class="input" />
+          </label>
+          <label class="field">
+            <span>Deadline</span>
+            <input type="date" id="projectDeadline" class="input" />
+          </label>
+          <label class="field">
+            <span>Current Stage</span>
+            <input type="text" id="projectStage" class="input" placeholder="UI/UX Design" />
+          </label>
+          <label class="field">
+            <span>Assigned To</span>
+            <input type="text" id="projectAssignee" class="input" placeholder="Team / Person" />
+          </label>
+          <label class="field field-full">
+            <span>Progress: <strong id="projectProgressLabel">0%</strong></span>
+            <input type="range" id="projectProgress" class="range" min="0" max="100" value="0" />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" data-close="projectModal">বাতিল</button>
+          <button type="submit" class="btn btn-primary">সেভ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PAYMENT -->
+  <div class="modal-overlay" id="paymentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="paymentModalTitle">নতুন ইনভয়েস যোগ করুন</h3>
+        <button class="icon-btn close-modal" data-close="paymentModal">✕</button>
+      </div>
+      <form id="paymentForm" class="form">
+        <input type="hidden" id="paymentEditIndex" />
+        <div class="form-grid">
+          <label class="field">
+            <span>Invoice # <span class="req">*</span></span>
+            <input type="text" id="paymentInvoice" class="input" placeholder="INV-104" required />
+          </label>
+          <label class="field">
+            <span>Client <span class="req">*</span></span>
+            <select id="paymentClient" class="input" required></select>
+          </label>
+          <label class="field">
+            <span>Total Amount (BDT) <span class="req">*</span></span>
+            <input type="number" id="paymentTotal" class="input" min="0" step="1" required />
+          </label>
+          <label class="field">
+            <span>Advance Paid (BDT)</span>
+            <input type="number" id="paymentAdvance" class="input" min="0" step="1" value="0" />
+          </label>
+          <label class="field field-full">
+            <span>Payment Method</span>
+            <input type="text" id="paymentMethod" class="input" placeholder="Bank Transfer / bKash / Cash" />
+          </label>
+        </div>
+        <p class="form-note" id="paymentPreview"></p>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" data-close="paymentModal">বাতিল</button>
+          <button type="submit" class="btn btn-primary">সেভ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: LOG -->
+  <div class="modal-overlay" id="logModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>নতুন কমিউনিকেশন লগ</h3>
+        <button class="icon-btn close-modal" data-close="logModal">✕</button>
+      </div>
+      <form id="logForm" class="form">
+        <div class="form-grid">
+          <label class="field">
+            <span>তারিখ <span class="req">*</span></span>
+            <input type="date" id="logDate" class="input" required />
+          </label>
+          <label class="field">
+            <span>Client <span class="req">*</span></span>
+            <select id="logClient" class="input" required></select>
+          </label>
+          <label class="field field-full">
+            <span>আলোচনার বিষয় <span class="req">*</span></span>
+            <textarea id="logTopic" class="input textarea" rows="3" required placeholder="কী নিয়ে আলোচনা হলো..."></textarea>
+          </label>
+          <label class="field field-full">
+            <span>পরবর্তী পদক্ষেপ (Next Action)</span>
+            <textarea id="logNext" class="input textarea" rows="2" placeholder="পরবর্তী কি করতে হবে..."></textarea>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" data-close="logModal">বাতিল</button>
+          <button type="submit" class="btn btn-primary">সেভ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
